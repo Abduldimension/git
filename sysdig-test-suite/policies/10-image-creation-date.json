@@ -1,0 +1,21 @@
+{
+  "name": "10-image-creation-date",
+  "description": "Fail if image creation date is less than 1 day ago",
+  "rules": [
+    {
+      "gate": "vulnerabilities",
+      "trigger": "image_age",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "age_days",
+          "value": "1"
+        },
+        {
+          "name": "operator",
+          "value": "<"
+        }
+      ]
+    }
+  ]
+}

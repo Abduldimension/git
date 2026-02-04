@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 8-sensitive-info-fail
+spec:
+  containers:
+  - name: secret-container
+    image: my-custom-image:with-secret # Assume contains AWS_ACCESS_KEY_ID in metadata
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 8-sensitive-info-pass
+spec:
+  containers:
+  - name: safe-container
+    image: alpine:latest

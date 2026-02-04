@@ -1,0 +1,21 @@
+{
+  "name": "1-severities-threats",
+  "description": "Fail if image has high or critical vulnerabilities",
+  "rules": [
+    {
+      "gate": "vulnerabilities",
+      "trigger": "package",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "severity",
+          "value": "high"
+        },
+        {
+          "name": "operator",
+          "value": ">="
+        }
+      ]
+    }
+  ]
+}

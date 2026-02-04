@@ -1,0 +1,25 @@
+{
+  "name": "4-image-label",
+  "description": "Fail if VSAD label is not present",
+  "rules": [
+    {
+      "gate": "dockerfile",
+      "trigger": "instruction",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "instruction",
+          "value": "LABEL"
+        },
+        {
+          "name": "check",
+          "value": "not_exists"
+        },
+        {
+          "name": "actual_value",
+          "value": "VSAD"
+        }
+      ]
+    }
+  ]
+}

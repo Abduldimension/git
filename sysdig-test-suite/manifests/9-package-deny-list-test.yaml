@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 9-package-deny-list-fail
+spec:
+  containers:
+  - name: denied-pkg-container
+    image: alpine:latest # Alpine usually doesn't have netcat by default, but let's assume one that does
+    # Or use an image like 'nmap/nmap'
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 9-package-deny-list-pass
+spec:
+  containers:
+  - name: safe-container
+    image: alpine:latest

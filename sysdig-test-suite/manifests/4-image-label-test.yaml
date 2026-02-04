@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 4-image-label-fail
+spec:
+  containers:
+  - name: unlabeled-container
+    image: alpine:latest # No VSAD label
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 4-image-label-pass
+spec:
+  containers:
+  - name: labeled-container
+    image: my-custom-image:labeled # Assume this has LABEL VSAD=true
