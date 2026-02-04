@@ -1,0 +1,21 @@
+{
+  "name": "6-recommended-instructions",
+  "description": "Fail if ADD instruction is present in image history",
+  "rules": [
+    {
+      "gate": "dockerfile",
+      "trigger": "instruction",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "instruction",
+          "value": "ADD"
+        },
+        {
+          "name": "check",
+          "value": "exists"
+        }
+      ]
+    }
+  ]
+}

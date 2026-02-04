@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 1-severities-threats-fail
+spec:
+  containers:
+  - name: vulnerable-container
+    image: alpine:3.10 # Known to have many vulnerabilities in older versions
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 1-severities-threats-pass
+spec:
+  containers:
+  - name: secure-container
+    image: alpine:latest # Usually minimal vulnerabilities

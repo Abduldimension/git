@@ -1,0 +1,25 @@
+{
+  "name": "5-env-vars",
+  "description": "Fail if AWS_TOKEN environment variable is present",
+  "rules": [
+    {
+      "gate": "dockerfile",
+      "trigger": "instruction",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "instruction",
+          "value": "ENV"
+        },
+        {
+          "name": "check",
+          "value": "exists"
+        },
+        {
+          "name": "actual_value",
+          "value": "AWS_TOKEN"
+        }
+      ]
+    }
+  ]
+}

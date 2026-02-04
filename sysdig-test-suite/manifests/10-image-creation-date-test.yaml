@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 10-image-creation-date-fail
+spec:
+  containers:
+  - name: new-image-container
+    image: my-fresh-image:latest # Assume built < 1 day ago
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 10-image-creation-date-pass
+spec:
+  containers:
+  - name: old-image-container
+    image: alpine:3.12 # Definitely > 1 day old

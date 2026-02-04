@@ -1,0 +1,21 @@
+{
+  "name": "3-default-user",
+  "description": "Fail if the image is configured to run as root",
+  "rules": [
+    {
+      "gate": "dockerfile",
+      "trigger": "effective_user",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "users",
+          "value": "root"
+        },
+        {
+          "name": "type",
+          "value": "blacklist"
+        }
+      ]
+    }
+  ]
+}

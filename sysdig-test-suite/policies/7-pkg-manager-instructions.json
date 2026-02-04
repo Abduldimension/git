@@ -1,0 +1,25 @@
+{
+  "name": "7-pkg-manager-instructions",
+  "description": "Fail if package manager instructions are present in image history",
+  "rules": [
+    {
+      "gate": "dockerfile",
+      "trigger": "instruction",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "instruction",
+          "value": "RUN"
+        },
+        {
+          "name": "check",
+          "value": "match"
+        },
+        {
+          "name": "actual_value",
+          "value": ".*(apt-get|yum|apk|dnf).*"
+        }
+      ]
+    }
+  ]
+}

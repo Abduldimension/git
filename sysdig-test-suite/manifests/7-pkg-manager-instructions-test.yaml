@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 7-pkg-manager-instructions-fail
+spec:
+  containers:
+  - name: pkg-mgr-container
+    image: my-custom-image:with-apt # Assume built with RUN apt-get install ...
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 7-pkg-manager-instructions-pass
+spec:
+  containers:
+  - name: safe-container
+    image: alpine:latest # Minimal RUN instructions in history
+    # Note: Many official images use pkg managers, so this might need a specific 'clean' image

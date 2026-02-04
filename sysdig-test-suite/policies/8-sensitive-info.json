@@ -1,0 +1,21 @@
+{
+  "name": "8-sensitive-info",
+  "description": "Fail if image metadata contains sensitive information",
+  "rules": [
+    {
+      "gate": "secret_scans",
+      "trigger": "content_regex_match",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "name",
+          "value": "AWS_ACCESS_KEY_ID"
+        },
+        {
+          "name": "regex",
+          "value": "(?i)aws_access_key_id"
+        }
+      ]
+    }
+  ]
+}

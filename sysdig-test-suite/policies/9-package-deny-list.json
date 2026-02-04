@@ -1,0 +1,21 @@
+{
+  "name": "9-package-deny-list",
+  "description": "Fail if blacklisted packages are found",
+  "rules": [
+    {
+      "gate": "packages",
+      "trigger": "package",
+      "action": "stop",
+      "parameters": [
+        {
+          "name": "package",
+          "value": "netcat,nmap,telnet"
+        },
+        {
+          "name": "type",
+          "value": "blacklist"
+        }
+      ]
+    }
+  ]
+}
